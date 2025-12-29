@@ -1,0 +1,176 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-12-29T15:41:02.594Z",
+    "end": "2025-12-29T15:41:07.675Z",
+    "duration": 5081,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "76f10641-5a03-4af2-aade-8c511d1d59d5",
+      "title": "",
+      "fullFile": "D:\\Bootcamp QA Engineer Digital Skola\\session 11\\Web-UI-Automation-JS\\test\\test_session_11.js",
+      "file": "\\test\\test_session_11.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "dd1fad96-99c2-4f6d-819f-3bf284dba051",
+          "title": "session_11",
+          "fullFile": "D:\\Bootcamp QA Engineer Digital Skola\\session 11\\Web-UI-Automation-JS\\test\\test_session_11.js",
+          "file": "\\test\\test_session_11.js",
+          "beforeHooks": [
+            {
+              "title": "\"before each\" hook in \"session_11\"",
+              "fullTitle": "session_11 \"before each\" hook in \"session_11\"",
+              "timedOut": false,
+              "duration": 1549,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Dengan headless mode\nconst options = new chrome.Options();\noptions.addArguments(\"--headless\");\ndriver = await new Builder()\n  .forBrowser(\"chrome\")\n  .setChromeOptions(options)\n  .build();\n// Tanpa headless mode\n// driver = await new Builder().forBrowser(\"chrome\").build();\nawait driver.get(\"https://www.saucedemo.com/\");\nawait driver.manage().window().maximize();",
+              "err": {},
+              "uuid": "26069d04-64dd-4147-90ba-58c712f628a8",
+              "parentUUID": "dd1fad96-99c2-4f6d-819f-3bf284dba051",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after each\" hook in \"session_11\"",
+              "fullTitle": "session_11 \"after each\" hook in \"session_11\"",
+              "timedOut": false,
+              "duration": 34,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "3d54ae7a-1f9b-4cc8-b75f-8ac5786cb1b3",
+              "parentUUID": "dd1fad96-99c2-4f6d-819f-3bf284dba051",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Login Test Case",
+              "fullTitle": "session_11 Login Test Case",
+              "timedOut": false,
+              "duration": 281,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Konfirmasi halaman login terbuka\nconst title = await driver.getTitle();\nassert.strictEqual(title, \"Swag Labs\");\n// Inisialisasi elemen pada halaman login menggunakan pom\nconst usernameFieldPOM = await driver.findElement(pageLogin.usernameField);\nconst passwordFieldPOM = await driver.findElement(pageLogin.passwordField);\nconst loginButtonPOM = await driver.findElement(pageLogin.loginButton);\nawait usernameFieldPOM.isDisplayed();\nawait usernameFieldPOM.sendKeys(\"standard_user\");\nawait passwordFieldPOM.sendKeys(\"secret_sauce\");\nawait loginButtonPOM.click();\n// Assertion kalau urlnya sudah ada inventory atau sudah berhasil login\nawait driver.wait(until.urlContains(\"inventory\"), 60000);\nassert.ok((await driver.getCurrentUrl()).includes(\"inventory\"));\n// Assertion apps logo yang tampil pada halaman landing page itu Swag Labs\nlet appsLogo = await driver.findElement(By.className(\"app_logo\"));\nlet appsLogoText = await appsLogo.getText();\nassert.strictEqual(appsLogoText, \"Swag Labs\");",
+              "err": {},
+              "uuid": "ba658846-2e52-42c7-bb3c-80a9510f58cd",
+              "parentUUID": "dd1fad96-99c2-4f6d-819f-3bf284dba051",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Sorting Item Test Case",
+              "fullTitle": "session_11 Sorting Item Test Case",
+              "timedOut": false,
+              "duration": 393,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Login terlebih dahulu\n// Konfirmasi halaman login terbuka\nconst title = await driver.getTitle();\nassert.strictEqual(title, \"Swag Labs\");\n// Inisialisasi elemen pada halaman login\nconst usernameFieldPOM = await driver.findElement(pageLogin.usernameField);\nconst passwordFieldPOM = await driver.findElement(pageLogin.passwordField);\nconst loginButtonPOM = await driver.findElement(pageLogin.loginButton);\nawait usernameFieldPOM.isDisplayed();\nawait usernameFieldPOM.sendKeys(\"standard_user\");\nawait passwordFieldPOM.sendKeys(\"secret_sauce\");\nawait loginButtonPOM.click();\n// Assertion halaman udah di landing page\nawait driver.wait(until.urlContains(\"inventory\"), 60000);\nassert.ok((await driver.getCurrentUrl()).includes(\"inventory\"));\n// Sorting item dari Z to A\nlet sortDropdownPOM = await driver.findElement(pageProduct.sortDropdown);\nawait sortDropdownPOM.click();\n// Bisa pake await sortDropdown.sendKeys(\"Name (Z to A)\"); juga\nlet sortOptionPOM = await driver.findElement(pageProduct.sortOptionZtoA);\nawait sortOptionPOM.click();\n// Get semua product name yang tampil setelah sorting\nconst items = await driver.findElements(\n  By.className(\"inventory_item_name\")\n);\nconst productNames = [];\nfor (let item of items) {\n  productNames.push(await item.getText());\n}\n// console.log(\"Product Names after sorting Z to A:\", productNames);\n// Buat assertion untuk memastikan item terurut dari Z to A\nconst expectedSortedItem = [...productNames].sort().reverse();\nassert.deepStrictEqual(productNames, expectedSortedItem);",
+              "err": {},
+              "uuid": "d1c1054d-e41d-4188-8dcf-d3fda36910cd",
+              "parentUUID": "dd1fad96-99c2-4f6d-819f-3bf284dba051",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Visual Test Case",
+              "fullTitle": "session_11 Visual Test Case",
+              "timedOut": false,
+              "duration": 398,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Konfirmasi halaman login terbuka\nconst title = await driver.getTitle();\nassert.strictEqual(title, \"Swag Labs\");\n// Inisialisasi elemen pada halaman login menggunakan pom\nconst usernameFieldPOM = await driver.findElement(pageLogin.usernameField);\nconst passwordFieldPOM = await driver.findElement(pageLogin.passwordField);\nconst loginButtonPOM = await driver.findElement(pageLogin.loginButton);\nawait usernameFieldPOM.isDisplayed();\nawait usernameFieldPOM.sendKeys(\"standard_user\");\nawait passwordFieldPOM.sendKeys(\"secret_sauce\");\nawait loginButtonPOM.click();\n// Assertion kalau urlnya sudah ada inventory atau sudah berhasil login\nawait driver.wait(until.urlContains(\"inventory\"), 60000);\nassert.ok((await driver.getCurrentUrl()).includes(\"inventory\"));\n// Melakukan screenshot 1 halaman\nlet ssFull = await driver.takeScreenshot();\nfs.writeFileSync(\n  \"screenshot/actual_product_page.png\",\n  Buffer.from(ssFull, \"base64\")\n);\n// Membuat expected\nif (!fs.existsSync(\"screenshot/expected_product_page.png\")) {\n  fs.copyFileSync(\n    \"screenshot/actual_product_page.png\",\n    \"screenshot/expected_product_page.png\"\n  );\n}\n// Compare screenshot/expected_product_page.png dan screenshot/actual_product_page.png apakah sama\nlet expectedImg = PNG.sync.read(\n  fs.readFileSync(\"screenshot/expected_product_page.png\")\n);\nlet actualImg = PNG.sync.read(\n  fs.readFileSync(\"screenshot/actual_product_page.png\")\n);\nlet { width, height } = expectedImg;\nlet diff = new PNG({ width, height });\nlet numDiffPixels = pixelmatch(\n  expectedImg.data,\n  actualImg.data,\n  diff.data,\n  width,\n  height,\n  { threshold: 0.1 }\n);\nfs.writeFileSync(\n  \"screenshot/different_product_page.png\",\n  PNG.sync.write(diff)\n);\nif (numDiffPixels > 0) {\n  console.log(\n    `Visual differences found! Pixels different: ${numDiffPixels}`\n  );\n} else {\n  console.log(\"No visual differences found.\");\n}",
+              "err": {},
+              "uuid": "1ce1c15d-39d1-4105-90d3-12479282831f",
+              "parentUUID": "dd1fad96-99c2-4f6d-819f-3bf284dba051",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "ba658846-2e52-42c7-bb3c-80a9510f58cd",
+            "d1c1054d-e41d-4188-8dcf-d3fda36910cd",
+            "1ce1c15d-39d1-4105-90d3-12479282831f"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1072,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "10.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
